@@ -83,6 +83,10 @@ nav:
       - Time Management: time-management.md
       - LocalLRC Transport: local-lrc.md
       - Operations: operations.md
+  - SDK API Reference:
+      - Go: api-go.md
+      - Python: api-python.md
+      - Java: api-java.md
   - Development and Education:
       - Architecture: architecture.md
       - Educational Use: education.md
@@ -90,6 +94,7 @@ nav:
   - Tests and Experiments:
       - Test-Case Design: test-cases.md
       - Verification Results: verification.md
+      - Java Service Cases: java-verification.md
       - Rejoin and Restore: recovery.md
       - Reproducibility: reproducibility.md
       - Performance: performance.md

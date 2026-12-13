@@ -19,6 +19,21 @@ archives. Run the commands from each extracted directory with Python 3.12+.
 | Same-name rejoin, TAR and NMR | [recovery-v1](https://github.com/cbchoi/gorti-recovery-evidence/tree/recovery-v1), tagged source | `primary/` for 24 runs and `latin1/` for eight diagnostic runs |
 | Three repeats with the second historical Go client | [fixed-build-v1](https://github.com/cbchoi/gorti-recovery-evidence/releases/tag/fixed-build-v1), `gorti-portico-fixed-build-v1.zip` | S1 to S3 correspond to Repeat 1 to Repeat 3 |
 | Public tag 1.0.0 | [release-build-v1](https://github.com/cbchoi/gorti-recovery-evidence/releases/tag/release-build-v1), `gorti-release-build-v1.zip` | S2 and S3, CPU and GC diagnostics and the timing patch |
+| Common Java suite, Restaurant and affinity | [verification-v1](https://github.com/cbchoi/gorti-recovery-evidence/releases/tag/verification-v1), `gorti-verification-v1.zip` | 688 methods, 1,376 redacted JUnit reports, two Restaurant runs and six diagnostic blocks |
+
+### Paired Java results and affinity
+
+After extraction run `python -B check.py` at the root. In a working copy use
+`python -B affinity/summary.py` to regenerate the diagnostic CSV from the
+measured intervals and JVM logs. The [table index](https://github.com/cbchoi/gorti/tree/main/verification/verification-v1)
+includes the ZIP checksum, method and requirement tables, and trial data.
+See [Java service cases](java-verification.md) for the first failed checks.
+
+### Source and data archives
+
+The [Zenodo evidence-r1 DOI](https://doi.org/10.5281/zenodo.24325816)
+identifies a GitHub source snapshot. For the raw execution reports use the
+separate ZIP attached to the evidence-r1 GitHub release above.
 
 ### Recovery and benchmark archives
 

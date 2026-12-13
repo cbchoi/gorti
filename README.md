@@ -87,12 +87,21 @@ On Windows, replace the last command with:
 Use a new output directory outside the repository. The guide explains the
 FOM, encodings, time coordination, and recorded model results.
 
+## SDK references
+
+Look up [Go methods](docs/api-go.md), [Python calls](docs/api-python.md)
+and [Java service and callback signatures](docs/api-java.md).
+The [queue example](examples/multilanguage-queue/) connects Python models
+to a Go workstation. See [Java service cases](docs/java-verification.md)
+for a test that uses the same input and assertion with two providers.
+
 ## Tests and performance
 
 | Question | Where to look |
 |---|---|
 | How does a clause become a test? | [Lookahead and save examples](docs/test-cases.md) and [verification results](docs/verification.md), including corrections and skips |
-| Which Java checks run on both RTIs? | [Five service invocations](verification/cross-rti/RESULTS.md) and [same-name rejoin after interruption](docs/recovery.md) |
+| Which Java checks ran on both RTIs? | [688 paired methods and requirement links](verification/verification-v1/) and the [initial five invocations](verification/cross-rti/RESULTS.md) |
+| Can a replacement subscriber resume? | [Same-name rejoin after interruption](docs/recovery.md) and uninterrupted gorti controls |
 | How did the release build perform? | [DEVStone-HLA results](docs/performance.md) for tag 1.0.0, earlier builds and the separate Go client comparison |
 | Where are the inputs and raw reports? | [Archive index and commands](docs/reproducibility.md) for recalculating the results without installing either RTI |
 

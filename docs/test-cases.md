@@ -50,6 +50,8 @@ interaction callback.
 
 ## Check a link: successful federation save
 
+IEEE 1516.1-2010 clause 4.20.4(a) covers notification of success or
+failure. A failure callback alone cannot establish the success branch.
 In the [evidence archive](reproducibility.md), follow `FM2010-S20-POST-A`
 through these files:
 

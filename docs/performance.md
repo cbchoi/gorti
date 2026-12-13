@@ -28,7 +28,9 @@ timestamps it already captured. The public archive includes that patch.
 | S2 | 47,645 | 71,887 | 1.509 [1.205, 1.791] |
 | S3 | 34,311 | 72,666 | 2.118 [1.901, 2.303] |
 
-S1 stopped during warm-up before any measured trials. The
+S1 stopped before any measured trial. A diagnostic timing file in the
+participant directory caused the verifier to reject the output. In S2 and
+S3 the file was written outside that directory. The
 [release-build-v1 archive](https://github.com/cbchoi/gorti-recovery-evidence/releases/tag/release-build-v1)
 contains the two completed sessions. The sessions ran on the same day with
 120 seconds between them. From S2 to S3 gorti's rate rose 1.1%
@@ -101,6 +103,41 @@ bootstrap draws (seed 1516), sample ten whole blocks with replacement from
 each order and recompute the ratio. The 2.5th and 97.5th percentiles describe
 variation within that session. The [archive guide](reproducibility.md)
 lists the files and commands for checking each estimate.
+
+## Processor affinity diagnostic
+
+These six short blocks used a single plan (seed 1521) and fresh processes
+for each trial. They used the public-build binaries, but not the 20-block
+crossover design. Each condition ran once per block, with 128 warm-up
+operations per channel. All 18 trials delivered 81,200 callbacks each.
+
+- **A:** Portico, all 20 logical CPUs available.
+- **P:** Portico, restricted to 16 logical CPUs on the eight performance cores.
+- **G:** gorti, restricted to the same 16 logical CPUs.
+
+| Block | Order | A (callbacks/s) | P (callbacks/s) | G (callbacks/s) |
+|---|---|---:|---:|---:|
+| 1 | APG | 129,501 | 98,123 | 59,296 |
+| 2 | PGA | 15,050 | 123,227 | 67,119 |
+| 3 | GAP | 133,637 | 129,234 | 52,986 |
+| 4 | GPA | 120,884 | 124,320 | 72,517 |
+| 5 | PAG | 130,661 | 130,270 | 73,364 |
+| 6 | AGP | 130,267 | 115,784 | 71,549 |
+| Median | | 129,884 | 123,773 | 69,334 |
+
+Both Java conditions used G1, a fixed 512 MiB heap and ActiveProcessorCount=16.
+Go used GOMAXPROCS=16. Each child process's affinity mask was checked.
+P exceeded G in all six blocks but exceeded A in only two. The median of
+the six paired P/A ratios was 0.982. In A2, publisher and subscriber GC
+pauses overlapped the 5.395 s receive interval by about 110 and 25 ms.
+The two pause totals can overlap and do not account for the delay.
+
+The masks describe eligible CPUs, not thread placement. Restricting the mask
+also changes the CPU count. Concurrent host activity was not controlled.
+These observations do not identify the cause of the earlier session reversal.
+The [18 trial records](https://github.com/cbchoi/gorti/blob/main/verification/verification-v1/affinity.csv)
+give the actual timings. The [verification package](https://github.com/cbchoi/gorti-recovery-evidence/releases/tag/verification-v1) supplies
+the input plan, receiver summaries, 24 JVM logs and calculation script.
 
 ## Runtime settings
 

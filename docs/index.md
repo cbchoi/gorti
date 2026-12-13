@@ -13,6 +13,7 @@ outputs, and execution steps to HLA services.
 | Run a server and two time-coordinated federates | [Quickstart](quickstart.md) |
 | Connect existing Python models to a Go model | [Model integration](model-integration.md) |
 | Write or adapt a federate | [Runtime and SDKs](user-guide.md) |
+| Look up SDK calls and callbacks | [Go](api-go.md), [Python](api-python.md), [Java](api-java.md) |
 | Configure a server for other hosts | [Operations and security](operations.md) |
 | Study or change a service algorithm | [Architecture](architecture.md) and [education](education.md) |
 
@@ -37,6 +38,7 @@ Read [operations](operations.md) before exposing them.
 
 - Trace a [lookahead bound](test-cases.md) to a Java assertion and check the
   [original and corrected requirement links](verification.md).
+- Inspect [688 paired Java methods and the Restaurant example](java-verification.md).
 - Compare a [replacement subscriber](recovery.md) with a subscriber that
   stayed connected. Check which values, tags and time grants each received.
 - Compare [receive-order throughput](performance.md) by client build and session.

@@ -62,8 +62,8 @@ decomposition of state charts and tables.
 
 The audit compared the recorded requirement with the input and assertions of
 each linked test, then located the invocation in a report. The AI-assisted
-check covered 712 records and 464 original test targets. The authors checked
-a subset by hand; the count was not recorded.
+check covered 712 records and 464 original test targets. The authors reviewed
+selected links. The inventory counts links, not independent human judgments.
 
 | Inventory | Links | Distinct targets | Applicable records with a link |
 |---|---:|---:|---:|
@@ -73,7 +73,11 @@ a subset by hand; the count was not recorded.
 Two disconnect records lack a supporting test: `FM2010-S3-PRE-A` (connection
 precondition) and `FM2010-S3-EXCEPTION-B` (exception when disconnected).
 The correction changes which assertions support a record. It reuses the
-existing test reports. The 635/4 split above applies to the original links.
+existing test reports. Grouping the active links in
+`mapping-corrections/execution_reuse.json` by applicable requirement ID yields
+633 records with only passing invocations, four with a skip (two also have
+passing-only links), and two without a test. These counts describe which
+results the records point to, not whether each requirement is fully satisfied.
 
 The [evidence package](reproducibility.md) contains both inventories,
 the change ledger and the report locator for each retained link.
@@ -109,8 +113,9 @@ transport, producer identity, and evoked dispatch. The
 [model integration example](model-integration.md) compares simulation trajectories
 with an independent reference.
 
-The [Java transfer and recovery cases](recovery.md) use the same assertions
-on two RTIs. The counts above refer to the gorti campaign.
+The [common Java suite](java-verification.md) pairs 688 methods across providers.
+For [federation recovery](recovery.md), each gorti run is compared with its own
+uninterrupted control. Neither experiment contributes to the Linux counts above.
 
 ## Run checks for your checkout
 

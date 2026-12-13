@@ -217,6 +217,8 @@ disable it.
 ## SDK capability boundaries
 
 The SDKs share the same RTI server but do not expose an identical surface.
+Look up [Go functions and methods](api-go.md), [Python service calls](api-python.md)
+and [Java calls and callbacks](api-java.md).
 
 | SDK profile | Principal surface | Important limits |
 |---|---|---|
