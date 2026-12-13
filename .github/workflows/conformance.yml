@@ -16,8 +16,6 @@ jobs:
     name: Go, Python, Java and internal IVCT-derived checks
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    env:
-      GORTI_VALIDATION_ARTIFACTS: ${{ runner.temp }}/sdk-validation
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -36,6 +34,8 @@ jobs:
       - name: Python validation dependencies
         run: python -m pip install -e './pysdk[dev]' -r scripts/validation-requirements.txt
       - name: Supported SDK gates
+        env:
+          GORTI_VALIDATION_ARTIFACTS: ${{ runner.temp }}/sdk-validation
         run: bash scripts/ci-gates.sh
       - name: Validation reports
         if: always()

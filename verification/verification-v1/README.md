@@ -12,4 +12,6 @@ The CSVs have the same fields and values as the ZIP entries with LF line endings
 
 After extraction run `python -B check.py` with Python 3.12 or newer. In a working copy run `python -B affinity/summary.py` to regenerate the diagnostic table.
 
-See [the Java results](../../docs/java-verification.md) for the 98 save/restore methods and [performance](../../docs/performance.md) for the separate crossover experiment. For the earlier Linux tests and mapping corrections use [evidence-r1](../evidence-r1/README.md).
+The 600 service tests include 98 in the `save_restore` group. Of the 502 assigned to other services, 20 require an active save or restore and 482 do not. The [Java results](../../docs/java-verification.md#which-tests-depend-on-save-or-restore) identify those 20 tests by case name. The split leaves the recorded outcomes unchanged.
+
+See [performance](../../docs/performance.md) for the separate crossover experiment. For the earlier Linux tests and mapping corrections use [evidence-r1](../evidence-r1/README.md).

@@ -16,13 +16,27 @@ Each of 688 methods ran with the same inputs and assertions on both providers. T
 
 | Test group | Both passed | gorti only | Portico only | Neither | Methods |
 |---|---:|---:|---:|---:|---:|
-| Services except save/restore | 83 | 340 | 4 | 75 | 502 |
-| Save/restore | 0 | 88 | 0 | 10 | 98 |
+| Other services, no save/restore prerequisite | 83 | 322 | 4 | 73 | 482 |
+| Other services, save/restore required | 0 | 18 | 0 | 2 | 20 |
+| Save/restore service group | 0 | 88 | 0 | 10 | 98 |
 | Helpers and encodings | 30 | 22 | 0 | 0 | 52 |
 | API shape | 36 | 0 | 0 | 0 | 36 |
 | Total | 149 | 450 | 4 | 85 | 688 |
 
-The Portico 2.1.4 Java 1516e provider does not implement the tested save or restore requests. Those 98 methods remain in the inventory but are separate from the other service cases. Even outside that group, a missing prerequisite can stop several tests. For example, a time comparison can fail before the method requests a grant. The table counts methods, not independent defects or conformance rates.
+The catalogue groups tests by the service under test. Of the 502 methods assigned to services other than save/restore, 20 require a save or restore to be in progress. The first two rows split those 502 methods by this prerequisite. The 98 methods in the `save_restore` group are separate.
+
+Portico 2.1.4's Java 1516e binding does not implement the tested save and restore requests. For example, `fm.joinDuringRestoreRejected` timed out waiting for save initiation. It never tested whether a join during restore would be rejected. The table counts method outcomes, not independent defects or conformance rates.
+
+### Which tests depend on save or restore?
+
+In [cases.csv](https://github.com/cbchoi/gorti/blob/main/verification/verification-v1/cases.csv), select `service-behavior` in `evidence_kind` and exclude `save_restore` in `service`. Use the case names below to identify the 20 methods. The `java_target` column points to the source in the ZIP.
+
+| Service under test | Case names | Methods | gorti only | Neither |
+|---|---|---:|---:|---:|
+| Federation management | `fm.` cases with `DuringSave` or `DuringRestore` | 6 | 6 | 0 |
+| Ownership and data distribution | `ownership-ddm.` cases with `DuringSave` or `DuringRestore` | 8 | 8 | 0 |
+| Support | `support.saveEntryRejectsBothCallbackSwitches`, `support.restoreEntryRejectsBothCallbackSwitches` | 2 | 2 | 0 |
+| Management Object Model | `mom.advanced.` cases ending in `DuringCheckpoint` | 4 | 2 | 2 |
 
 Of 639 applicable requirement records, 580 link to common Java cases, 34 lack a common case and 25 require observations outside this suite. Those 25 applicable records are different from the 25 whose **applicability** remains unresolved. The [Linux campaign and corrected mappings](verification.md) use different tests and counts. The [earlier five invocations](recovery.md) are a separate convenience sample, not a subset to add to these totals.
 
