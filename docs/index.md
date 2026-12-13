@@ -35,17 +35,13 @@ Read [operations](operations.md) before exposing them.
 
 ## Test cases and experiments
 
-The [test-case guide](test-cases.md) shows how reviewed requirements become
-test inputs and assertions.
-[Verification results](verification.md) distinguish service behavior,
-API/structure checks, skipped cases, and unresolved records.
-
-The [Python-Go model example](model-integration.md) checks simulation
-trajectories against an independent reference. The
-[performance page](performance.md) reports historical Portico comparisons,
-including their uncertainty and measurement boundaries.
-[Reproducibility](reproducibility.md) explains how to rerun experiments or
-regenerate tables from retained reports.
+- Trace a [lookahead bound](test-cases.md) to a Java assertion and check the
+  [original and corrected requirement links](verification.md).
+- Compare a [replacement subscriber](recovery.md) with a subscriber that
+  stayed connected. Check which values, tags and time grants each received.
+- Compare [receive-order throughput](performance.md) by client build and session.
+- Download the [reports and analysis scripts](reproducibility.md) to check
+  model trajectories, test outcomes and rates offline.
 
 ## Project links
 

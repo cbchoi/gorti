@@ -92,10 +92,11 @@ callback dispatch, not just raw transport receipt.
 
 ## Reference and retained results
 
-The runner computes an independent time-stepped queue reference in Python.
-It does not call the Go workstation. It compares arrival, service duration,
-start, finish, and waiting time for every job, and separately checks completion
-timestamps, source/sink identifiers, and the full grant sequences.
+An independent Python scheduler advances the waiting queue and completions
+one logical time unit at a time. It calls neither the Go workstation nor
+the RTI. The runner compares each job's arrival, service duration, start,
+finish and wait. It also checks completion timestamps, source and sink
+identifiers, and the grant sequence of each federate.
 
 The retained 23 October campaign used Ubuntu 24.04/WSL 2, Go 1.22.2, and
 Python 3.12.3. Each row contains three 100-job runs:
@@ -106,9 +107,8 @@ Python 3.12.3. Each row contains three 100-job runs:
 | 2 | 202 | 49.5 | 51.5 | 0 |
 | Seeded 1--3, seed 1516 | 206 | 49.85 | 51.89 | 0 |
 
-All nine runs passed: 900 jobs and 1,800 data callbacks. Times are logical-time
-units. The reference is an independent queue implementation, not a full
-standalone pyjevsim run.
+All nine runs matched: 900 jobs and 1,800 data callbacks. The
+[archive](reproducibility.md) includes both trajectories for each run.
 
 Each output directory contains inputs, reference and observed trajectories,
 checks, process records, and logs. The campaign summary records runtime

@@ -1,8 +1,7 @@
 # Quickstart
 
-This walkthrough starts one real `rtid` process and two independent Go
-federate processes. The waiter requests logical time 5 and remains blocked
-until the peer advances.
+Start `rtid` and two Go federates in separate processes. One federate
+requests logical time 5 and waits for its peer to advance.
 
 ## Before you start
 

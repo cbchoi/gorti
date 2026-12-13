@@ -1,11 +1,10 @@
 # Verification results
 
-gorti maintains requirement-derived test cases for conformance assessment and
-regression testing. The tests connect reviewed IEEE 1516-2010 clauses to
-inputs, expected observations, implementation locations, and execution reports.
-See [test-case design](test-cases.md) for a worked example.
+The first table counts test executions. The second counts requirement records.
+One test can check more than one requirement. The [save example](test-cases.md)
+shows how to follow a record to a specific assertion and its test report.
 
-## Latest retained service campaign
+## Linux service tests
 
 The [19 October 2026 Linux campaign](https://github.com/cbchoi/gorti/blob/main/engineering/verification/linux-publication-validation-20261019.md)
 assessed commit `4b11da478f423c0776f6ba6ae580f1670b61f2a9`.
@@ -18,11 +17,12 @@ Go 1.22.2, Python 3.12.3, Temurin JDK 11.0.32.1, and Maven 3.9.16.
 | Go asynchronous build with race detector | 972 | 0 | 0 | Top-level tests in three packages |
 | Python SDK and selected HLA services | 2,127 | 0 | 0 | Reported tests |
 | Java SDK and live services | 581 | 0 | 7 | Reported invocations |
-| Internal IVCT-derived subset | 35 | 0 | 0 | Reported cases |
+| Internal IVCT-inspired scenarios | 35 | 0 | 0 | Reported cases |
 
-The default Go run also contains 7,020 passing subtests; the asynchronous
-selection contains 2,357. Subtests, overlapping selections, and repeated
-runs are not additional independent requirements.
+The Go counts exclude 7,020 passing subtests in the default build and 2,357
+in the asynchronous build. The selections overlap. The 35 Python scenarios
+call a live `rtid`; five use gorti wire helpers. They draw on the Integration,
+Verification, and Certification Tool (IVCT) and run without that tool.
 
 Sixteen default Go skips are asynchronous-only cases exercised in the tagged
 run; three require FDD-schema resources. Java skips comprise one comparison
@@ -30,7 +30,7 @@ against an external IEEE API archive, three FDD-schema checks, and three
 cross-binding fixtures. Static/protocol checks, lint, the strict documentation
 build, and ten repeated determinism runs also passed. This campaign ran locally.
 
-## Requirement-to-result reconciliation
+## Original mapping
 
 The [23 October reconciliation](https://github.com/cbchoi/gorti/blob/main/engineering/verification/ieee1516-2010-execution-reconciliation-20261023.md)
 checked all 205 linked test-source files against the retained campaign source.
@@ -43,11 +43,11 @@ it did not repeat the complete service campaign.
 | Applicable, linked results include skips | 4 |
 | Not applicable | 48 |
 | Unresolved | 25 |
-| Total reviewed records | 712 |
+| Total records | 712 |
 
-All 639 applicable records have linked results, with no linked failures.
-Of 877 requirement-test links, 870 contain only passing imported invocations
-and seven contain skips; one skipped link belongs to a not-applicable record.
+In the original inventory, 639 applicable records had linked results.
+Of 877 links, 870 led only to passing invocations and seven included skips.
+One link with a skip belonged to a record classified as not applicable.
 
 The four applicable records with skips are
 `JAVA2010-API-EXACT-PACKAGE`, `JAVA2010-FDD-SCHEMA-VALIDITY`,
@@ -58,7 +58,27 @@ The unresolved records retain questions about source interpretation,
 callback-exception responsibilities, custom-time conditions, and the
 decomposition of state charts and tables.
 
-## Evidence classes
+## Corrected mapping
+
+The audit compared the recorded requirement with the input and assertions of
+each linked test, then located the invocation in a report. The AI-assisted
+check covered 712 records and 464 original test targets. The authors checked
+a subset by hand; the count was not recorded.
+
+| Inventory | Links | Distinct targets | Applicable records with a link |
+|---|---:|---:|---:|
+| Original | 877 | 464 | 639 of 639 |
+| After removing five links and adding four | 876 | 463 | 637 of 639 |
+
+Two disconnect records lack a supporting test: `FM2010-S3-PRE-A` (connection
+precondition) and `FM2010-S3-EXCEPTION-B` (exception when disconnected).
+The correction changes which assertions support a record. It reuses the
+existing test reports. The 635/4 split above applies to the original links.
+
+The [evidence package](reproducibility.md) contains both inventories,
+the change ledger and the report locator for each retained link.
+
+## Original evidence classes
 
 | Primary class | Requirement-test links | Distinct named targets |
 |---|---:|---:|
@@ -72,10 +92,9 @@ API/structure checks cover interface shape, encodings, time/handle helpers,
 and FOM/MIM/XML parsing. The reporting guard tests the report tool, not an
 RTI service. MOM reporting remains a service case.
 
-These results support conformance assessment, not certification.
-The [detailed guide](https://github.com/cbchoi/gorti/blob/main/engineering/verification/ieee1516-2010-test-case-guide.md)
-provides record groups, representative cases, source identities, and
-classification rules.
+The [classification guide](https://github.com/cbchoi/gorti/blob/main/engineering/verification/ieee1516-2010-test-case-guide.md)
+identifies the sources and rules used for each class. A passing invocation
+establishes the observations tested for those inputs.
 
 ## Service and cross-language coverage
 
@@ -90,10 +109,8 @@ transport, producer identity, and evoked dispatch. The
 [model integration example](model-integration.md) compares simulation trajectories
 with an independent reference.
 
-Cross-RTI scenarios separately compare FM, DM, OM, and selected TM behavior.
-Their validators compare canonical service records, payloads, callbacks, and
-times. The requirement inventory above concerns gorti; cross-RTI comparisons
-are separate experiments.
+The [Java transfer and recovery cases](recovery.md) use the same assertions
+on two RTIs. The counts above refer to the gorti campaign.
 
 ## Run checks for your checkout
 

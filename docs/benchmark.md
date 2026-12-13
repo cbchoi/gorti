@@ -1,9 +1,8 @@
 # DEVStone-HLA benchmark
 
-The benchmark compares Portico and gorti with a deterministic workload derived
-from DEVStone. DEVStone defines a synthetic hierarchy through a topology,
-width, depth, event count, and transition cost. This repository uses that
-hierarchy to generate RTI traffic; it does not measure a DEVS simulator kernel.
+Two runners generate the same DEVStone-HLA traffic. The commands below run
+30 matched pairs. The [published throughput results](performance.md) use the
+[four-trial crossover runner](#callback-reporting-crossover).
 
 ## Workload projection
 
@@ -36,27 +35,17 @@ The LocalLRC profile additionally fixes a 1,024-operation admission capacity,
 32-operation transport frames, and cumulative ACKs every 32 operations. The
 runner records and validates these values in the comparison metadata.
 
-For Portico, subscriber launch is gated by a transient marker written after the
-publisher joins the federation and registers its object. The marker is removed
-before subscriber launch and is never retained. This gate and the fixed 5000 ms
-JGroups lifecycle response timeout are process-lifecycle controls outside the measurement
-boundary; the marker is not a log. The result adapter requires
-`protocol.portico_publisher_ready_gate` to be exactly `true`, and the manifest
-records the controls and marker lifecycle.
+For Portico, the publisher joins and registers the object before the runner
+starts the subscriber. After timing ends, the subscriber resigns, the
+publisher resigns, then the subscriber disconnects. The runner discards
+the temporary coordination files. The manifest records the 5,000 ms JGroups
+timeout and both required flags: `protocol.portico_publisher_ready_gate`
+and `protocol.portico_ordered_teardown_gate`.
 
-Portico teardown is controlled by a three-phase transient handshake: the
-subscriber resigns, the publisher resigns, and then the subscriber disconnects.
-These phases run in that exact order after the measured callback boundary. The
-phase evidence is discarded after validation, is not retained with the results,
-and is not an execution log. The adapter requires
-`protocol.portico_ordered_teardown_gate` to be exactly `true`; the manifest
-records the ordered phases, evidence policy, and fixed 5000 ms JGroups
-lifecycle response timeout.
-
-The semantic gate requires complete delivery accounting; successful
-`VERIFY_READY`, `VERIFY_MEASURE`, `VERIFY_START`, and `VERIFY_DONE`
-synchronization; matching attribute, interaction, and terminal-state digests;
-and zero rejected, dropped, unexpected, duplicate, or invalid callbacks.
+The runner checks all four synchronization points: `VERIFY_READY`,
+`VERIFY_MEASURE`, `VERIFY_START` and `VERIFY_DONE`. Attribute, interaction
+and terminal-state digests must match. Any rejected, missing, unexpected,
+duplicate or invalid callback invalidates the trial.
 
 ## Run
 
@@ -98,8 +87,8 @@ server-confirmed path. `experiment-local-lrc.json` fixes a 1,024-operation
 LocalLRC capacity, 32-operation frames, cumulative ACK interval 32, and final
 drain. Both stop when the final expected callback arrives at the subscriber
 boundary, then validate the complete combined update/interaction callback
-trace. Local queue-admission and server-confirmed return times are diagnostic
-boundaries, not interchangeable performance claims.
+trace. Local admission measures time to enqueue a call. Confirmed calls
+also include the wait for a server response.
 
 The paired Portico comparison fixes gorti to the `gorti-hla-core` profile.
 The optional audit/replay module is not loaded, matching the benchmark's
@@ -111,9 +100,8 @@ intra-gorti ablation. It runs `gorti-audit-replay` and `gorti-hla-core` with
 the same Go binaries, FOM bytes, DVSHLA plan, seed,
 two-federate choreography, callback instrumentation, and measurement boundary.
 Its primary statistic is the paired `core/audit` completed-batch ratio with a
-deterministic, order-stratified bootstrap interval. This result measures event
-journal overhead; it is not a full-semantic-equivalence or cross-product
-ranking.
+deterministic, order-stratified bootstrap interval. The ratio estimates
+the overhead of recording events in the audit journal.
 
 ## Callback-reporting crossover
 

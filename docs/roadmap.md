@@ -2,6 +2,7 @@
 
 ## Service verification
 
+- Add disconnect tests for `FM2010-S3-PRE-A` and `FM2010-S3-EXCEPTION-B`.
 - Resolve the 25 open interpretation records in the requirements inventory.
 - Review clause coverage and obtain independent service and language-mapping
   assessment.

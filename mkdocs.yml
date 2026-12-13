@@ -90,6 +90,7 @@ nav:
   - Tests and Experiments:
       - Test-Case Design: test-cases.md
       - Verification Results: verification.md
+      - Rejoin and Restore: recovery.md
       - Reproducibility: reproducibility.md
       - Performance: performance.md
       - DEVStone-HLA Benchmark: benchmark.md

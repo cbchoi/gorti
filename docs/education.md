@@ -1,7 +1,7 @@
 # Development and educational use
 
-These exercises connect the service modules, SDKs, examples, and tests to the
-project's design documents.
+Start with two federates that wait for a time grant. The last exercise
+changes the rule that decides when to issue that grant.
 
 ## Read the design with the code
 
@@ -68,25 +68,31 @@ Deliverable: a requirement record, named test, and recorded result.
 
 ## Exercise 4: change one service algorithm
 
-Choose a strategy in the responsible HLA service. Preserve the public interface
-and state which service invariants the alternative must retain. Use application
-composition to select the implementation; keep experimental strategies outside
-the default service path.
+Predict each result before running the tests. The two alternatives deliberately
+break IEEE 1516.1 time-management rules so that a single input exposes each
+difference.
 
-Run the relevant package and architecture checks from the repository root.
-For a time-management change, a starting selection is:
+| Strategy | Input | Default | Experimental |
+|---|---|---|---|
+| `GrantStrategy` | Current time 5, lower bound on time stamp (LBTS) 5, request 7, sole pending request | Wait | Eager: grant 7 |
+| `LBTSStrategy` | Regulating peers at 10, 20, 30 with lookaheads 1, 2, 3 | Minimum projection: 11 | Maximum projection: 33 |
+
+Run the comparisons from the repository root:
 
 ```text
-go test ./rti/internal/hla/time
+go test -v ./rti/experiments/algorithms/time -run 'Test(EagerGrant|MaxProjectedLBTS)_DiffersFromDefault'
 go test ./tests/architecture
 ```
 
-Then select affected SDK and live contract cases using the
-[STD](https://github.com/cbchoi/gorti/blob/main/engineering/specifications/current/STD.md)
-and [verification guide](verification.md).
+Inspect `eager_grant_test.go` and `max_projected_test.go` under
+`rti/experiments/algorithms/time/`. The tests pass when the decisions
+**differ as predicted**. Add a case where every peer projects to 11. Explain
+why that input cannot distinguish the two LBTS strategies.
 
-Deliverable: the algorithm change, its invariant tests, and a before/after
-experiment with the same workload and measurement boundary.
+Implement a third strategy in the experiment package, select it in application
+composition, and run the same inputs. Report the first decision that changes
+and which peer could still send an earlier timestamp. Keep the production
+default and the network adapter unchanged.
 
 ## Add an example
 

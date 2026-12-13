@@ -9,10 +9,10 @@ gorti is an open-source Run-Time Infrastructure (RTI) written in Go, targeting
 the IEEE 1516-2010 High Level Architecture (HLA) family. It connects Go, Python,
 and Java federates through a standalone server.
 
-Federated simulation connects independently developed simulators without
-combining them into one program. gorti provides language interfaces, model
-adapters, and examples for this integration. Service modules and design
-documents support development and teaching.
+In the [queue example](docs/model-integration.md), Python generates jobs and
+collects completions while a Go workstation runs the queue. The models keep
+their own transition functions. The federates exchange timestamps and job
+data through `rtid`.
 
 [Documentation](https://gorti.readthedocs.io/en/latest/) |
 [Release 1.0.0](https://github.com/cbchoi/gorti/releases/tag/1.0.0) |
@@ -89,21 +89,20 @@ FOM, encodings, time coordination, and recorded model results.
 
 ## Tests and performance
 
-[Requirement-derived tests](docs/test-cases.md) link reviewed IEEE clauses
-to inputs, expected observations, and execution results.
-The [verification report](docs/verification.md) lists the assessed source,
-test counts, skips, and unresolved records.
-
-[Performance results](docs/performance.md) compare Portico/Java and gorti/Go
-using DEVStone-HLA. The results include timing boundaries, execution conditions,
-and confidence intervals. [Reproducibility](docs/reproducibility.md) gives
-commands for model runs, test reports, and performance experiments.
+| Question | Where to look |
+|---|---|
+| How does a clause become a test? | [Lookahead and save examples](docs/test-cases.md) and [verification results](docs/verification.md), including corrections and skips |
+| Which Java checks run on both RTIs? | [Five service invocations](verification/cross-rti/RESULTS.md) and [same-name rejoin after interruption](docs/recovery.md) |
+| How did the release build perform? | [DEVStone-HLA results](docs/performance.md) for tag 1.0.0, earlier builds and the separate Go client comparison |
+| Where are the inputs and raw reports? | [Archive index and commands](docs/reproducibility.md) for recalculating the results without installing either RTI |
 
 ## Development and education
 
-The [architecture guide](docs/architecture.md) describes service, application,
-and adapter responsibilities. The [education guide](docs/education.md)
-provides exercises in model integration, time management, and test design.
+Follow a [Java interaction](docs/architecture.md) from the publisher to the
+subscriber. In the [time-management exercise](docs/education.md), change
+one strategy and check whether a request for time 7 waits or receives a grant.
+The [design goals](https://github.com/cbchoi/gorti/blob/17cef88bef2d1be176f62cde35ce3adbe4834439/engineering/specifications/current/SRS.md#11-users-and-design-goals)
+link each task to its implementation and tests.
 
 | Document | Contents |
 |---|---|

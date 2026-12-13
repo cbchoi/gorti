@@ -1,8 +1,8 @@
 # Requirement-derived test cases
 
-The test inventory links reviewed IEEE 1516-2010 requirements to named tests
-and execution reports. Each case specifies its input conditions and expected
-result.
+Start with an observable outcome: which exception should a sender receive,
+or which callback should a subscriber see? The examples below follow an
+IEEE 1516-2010 requirement from its inputs to the report that records the test.
 
 ## From a requirement to an observation
 
@@ -13,7 +13,7 @@ targets, and an oracle. The oracle states what should be observed for a given
 input: acceptance, rejection, callback ordering, state changes, or recovery.
 
 ```text
-reviewed requirement
+requirement and clause
   -> preconditions and boundary inputs
   -> expected observable result (oracle)
   -> named executable test
@@ -48,6 +48,29 @@ Both parameterized invocations passed in the retained Linux campaign. This
 case checks Float64 query and send outcomes; it does not check delivery of the
 interaction callback.
 
+## Check a link: successful federation save
+
+In the [evidence archive](reproducibility.md), follow `FM2010-S20-POST-A`
+through these files:
+
+1. Find the ID in `mapping-corrections/change_ledger.json`. The original
+   Python test aborted a save. That branch cannot observe a successful save.
+2. In the corrected entry, open
+   [LiveSaveRestoreTest](https://github.com/cbchoi/gorti/blob/4b11da478f423c0776f6ba6ae580f1670b61f2a9/javasdk/client/src/test/java/org/gorti/rti/LiveSaveRestoreTest.java)
+   and locate `restoresDeletedObjectAndLogicalTimeBeforeUserCallback`.
+   Follow its call to `completeSave`. The requester must see no success
+   before its peer finishes. After both finish, each participant must have
+   received exactly one `federationSaved` callback.
+3. Search `mapping-corrections/execution_reuse.json` for the ID. Match the
+   class and method to the entry in `TEST-org.gorti.rti.LiveSaveRestoreTest.xml`.
+   The recorded invocation passed. The change reuses that invocation; the
+   method name alone would not reveal the save assertion.
+
+For another RTI, keep the inputs and expected observations fixed. Replace the
+provider and connection setup for a Java service case. A test that calls a
+gorti helper directly needs a corresponding fixture for the other RTI.
+The [transfer results](recovery.md) show where individual invocations stopped.
+
 ## Other observable behaviors
 
 | Area | Example assertion | Named case |
@@ -72,10 +95,8 @@ assigns a primary class, rationale, and source/oracle hashes to each named targe
 - **Documentation/reporting:** checks of the report tool, separate from RTI
   service tests.
 
-The retained inventory has 464 distinct targets and 877 requirement-test links.
-One reporting guard is counted separately from 388 behavioral and 75
-API/structure targets. [Verification results](verification.md) report passing,
-skipped, not-applicable, and unresolved records separately.
+The [verification tables](verification.md) separate the original results from
+the corrected links and identify the two records that still need a test.
 
 ## Extend the collection
 
