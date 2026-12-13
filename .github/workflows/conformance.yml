@@ -31,6 +31,8 @@ jobs:
           java-version: '11'
           cache: maven
       - uses: bufbuild/buf-setup-action@v1
+        with:
+          github_token: ${{ github.token }}
       - name: Python validation dependencies
         run: python -m pip install -e './pysdk[dev]' -r scripts/validation-requirements.txt
       - name: Supported SDK gates
