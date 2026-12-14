@@ -16,14 +16,14 @@ Each of 688 methods ran with the same inputs and assertions on both providers. T
 
 | Test group | Both passed | gorti only | Portico only | Neither | Methods |
 |---|---:|---:|---:|---:|---:|
-| Other services, no save/restore prerequisite | 83 | 322 | 4 | 73 | 482 |
-| Other services, save/restore required | 0 | 18 | 0 | 2 | 20 |
-| Save/restore service group | 0 | 88 | 0 | 10 | 98 |
+| Other services without a save or restore | 83 | 322 | 4 | 73 | 482 |
+| Other services during a save or restore | 0 | 18 | 0 | 2 | 20 |
+| Save and restore services | 0 | 88 | 0 | 10 | 98 |
 | Helpers and encodings | 30 | 22 | 0 | 0 | 52 |
-| API shape | 36 | 0 | 0 | 0 | 36 |
+| API signatures | 36 | 0 | 0 | 0 | 36 |
 | Total | 149 | 450 | 4 | 85 | 688 |
 
-The catalogue groups tests by the service under test. Of the 502 methods assigned to services other than save/restore, 20 require a save or restore to be in progress. The first two rows split those 502 methods by this prerequisite. The 98 methods in the `save_restore` group are separate.
+Of the 688 methods, 600 test RTI services, 52 check helpers and encodings, and 36 check API signatures. The catalogue assigns 98 service tests to `save_restore` and 502 to other services. Of those 502, 20 require a save or restore to be in progress before the test can exercise the target service. The other 482 require neither operation. Both RTIs passed 83 of those 482 tests.
 
 Portico 2.1.4's Java 1516e binding does not implement the tested save and restore requests. For example, `fm.joinDuringRestoreRejected` timed out waiting for save initiation. It never tested whether a join during restore would be rejected. The table counts method outcomes, not independent defects or conformance rates.
 
