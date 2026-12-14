@@ -12,7 +12,8 @@ authors:
   - family-names: Choi
     given-names: Changbeom
 version: 1.0.1
-date-released: 2026-12-15
+date-released: 2026-12-14
+doi: 10.5281/zenodo.25202224
 repository-code: "https://github.com/cbchoi/gorti"
 url: "https://gorti.readthedocs.io/en/latest/"
 license: MIT

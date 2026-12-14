@@ -2,7 +2,7 @@
 
 This file records user-visible changes for published gorti releases.
 
-## 1.0.1 - 2026-12-15
+## 1.0.1 - 2026-12-14
 
 - Resolve dimension data types across FOM modules in either input order.
   An unknown type still produces FOM-001 with its source module.
