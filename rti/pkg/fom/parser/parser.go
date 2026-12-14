@@ -128,6 +128,9 @@ func parseModules(modules []Module) (Result, error) {
 		diagnostics = append(diagnostics, dimensionDiags...)
 	}
 
+	if len(dimensions) > 0 {
+		diagnostics = append(diagnostics, validateDimensionTypes(dimensionInputs, dataTypes)...)
+	}
 	if len(diagnostics) > 0 {
 		return Result{Diagnostics: diagnostics}, nil
 	}

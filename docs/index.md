@@ -48,6 +48,7 @@ Read [operations](operations.md) before exposing them.
 ## Project links
 
 - [Source and issue tracker](https://github.com/cbchoi/gorti)
+- [Release 1.0.1](releases/1.0.1.md)
 - [Release 1.0.0](releases/1.0.0.md)
 - [Citation metadata](citation.md)
 - [Development roadmap](roadmap.md)

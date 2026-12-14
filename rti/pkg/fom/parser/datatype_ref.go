@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/cbchoi/gorti/rti/pkg/fom/mim"
+	"github.com/cbchoi/gorti/rti/pkg/fom/model"
 )
 
 // datatypeRefValidator emits FOM-001 for attribute, parameter, and time
@@ -42,6 +43,31 @@ func mimDataTypeNames() map[string]struct{} {
 	return out
 }
 
+// A dimension can refer to a type from a later module. Check the full set
+// of declarations but report the module that introduced the reference.
+func validateDimensionTypes(inputs []diagnosticInput, types []model.DataType) []Diagnostic {
+	known := mimDataTypeNames()
+	if known == nil {
+		known = make(map[string]struct{})
+	}
+	for _, dt := range types {
+		known[dt.Name()] = struct{}{}
+	}
+	var diags []Diagnostic
+	for _, in := range inputs {
+		for _, d := range in.fom.Dimensions() {
+			if _, ok := known[d.DataType]; !ok && d.DataType != "" {
+				diags = append(diags, Diagnostic{
+					Code:       undefinedDataTypeCode,
+					ModulePath: in.modulePath,
+					Message:    fmt.Sprintf("DataType %q referenced by dimension %s but not defined", d.DataType, d.Name),
+				})
+			}
+		}
+	}
+	return diags
+}
+
 func (datatypeRefValidator) Run(in diagnosticInput) []Diagnostic {
 	if in.fom == nil {
 		return nil
@@ -63,11 +89,6 @@ func (datatypeRefValidator) Run(in diagnosticInput) []Diagnostic {
 	}
 
 	var diags []Diagnostic
-	for _, dimension := range in.fom.Dimensions() {
-		if !resolves(dimension.DataType) {
-			diags = append(diags, Diagnostic{Code: undefinedDataTypeCode, ModulePath: in.modulePath, Message: fmt.Sprintf("DataType %q referenced by dimension %s but not defined", dimension.DataType, dimension.Name)})
-		}
-	}
 	for _, oc := range in.fom.ObjectClasses() {
 		for _, a := range oc.Attributes {
 			if !resolves(a.DataType) {

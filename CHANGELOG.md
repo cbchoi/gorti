@@ -2,6 +2,15 @@
 
 This file records user-visible changes for published gorti releases.
 
+## 1.0.1 - 2026-12-15
+
+- Resolve dimension data types across FOM modules in either input order.
+  An unknown type still produces FOM-001 with its source module.
+- Accept IEEE 1516-2010 `synchronizationPoint` under `objectModel/synchronizations`
+  without admitting it under unrelated elements.
+- Add regression tests for both cases and document the run of Portico 2.1.4's
+  unmodified Java Restaurant example with the gorti provider.
+
 ## 1.0.0 - 2026-10-24
 
 ### Added

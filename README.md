@@ -3,7 +3,7 @@
 [![Manual validation](https://github.com/cbchoi/gorti/actions/workflows/ci.yml/badge.svg)](https://github.com/cbchoi/gorti/actions/workflows/ci.yml)
 [![Documentation](https://github.com/cbchoi/gorti/actions/workflows/docs.yml/badge.svg)](https://github.com/cbchoi/gorti/actions/workflows/docs.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23619049.svg)](https://doi.org/10.5281/zenodo.23619049)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23619048.svg)](https://doi.org/10.5281/zenodo.23619048)
 
 gorti is an open-source Run-Time Infrastructure (RTI) written in Go, targeting
 the IEEE 1516-2010 High Level Architecture (HLA) family. It connects Go, Python,
@@ -15,7 +15,7 @@ their own transition functions. The federates exchange timestamps and job
 data through `rtid`.
 
 [Documentation](https://gorti.readthedocs.io/en/latest/) |
-[Release 1.0.0](https://github.com/cbchoi/gorti/releases/tag/1.0.0) |
+[Release 1.0.1](https://github.com/cbchoi/gorti/releases/tag/1.0.1) |
 [Installation](docs/installation.md) |
 [Examples](examples/README.md)
 
@@ -24,7 +24,7 @@ data through `rtid`.
 Install Git and Go 1.22 or later:
 
 ```bash
-git clone --branch 1.0.0 https://github.com/cbchoi/gorti.git
+git clone --branch 1.0.1 https://github.com/cbchoi/gorti.git
 cd gorti
 ```
 
@@ -102,7 +102,8 @@ for a test that uses the same input and assertion with two providers.
 | How does a clause become a test? | [Lookahead and save examples](docs/test-cases.md) and [verification results](docs/verification.md), including corrections and skips |
 | Which Java checks ran on both RTIs? | [688 paired methods and requirement links](verification/verification-v1/) and the [initial five invocations](verification/cross-rti/RESULTS.md) |
 | Can a replacement subscriber resume? | [Same-name rejoin after interruption](docs/recovery.md) and uninterrupted gorti controls |
-| How did the release build perform? | [DEVStone-HLA results](docs/performance.md) for tag 1.0.0, earlier builds and the separate Go client comparison |
+| Can I run a third-party federate? | [Portico Restaurant example](docs/java-verification.md#running-an-external-federate) with the 1.0.1 server |
+| How did 1.0.0 perform? | [DEVStone-HLA results](docs/performance.md) for tag 1.0.0, earlier builds and the separate Go client comparison |
 | Where are the inputs and raw reports? | [Archive index and commands](docs/reproducibility.md) for recalculating the results without installing either RTI |
 
 ## Development and education

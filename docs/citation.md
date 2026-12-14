@@ -2,7 +2,9 @@
 
 Use the repository's
 [`CITATION.cff`](https://github.com/cbchoi/gorti/blob/main/CITATION.cff)
-or GitHub's **Cite this repository** action. For release 1.0.0:
+or GitHub's **Cite this repository** action. For the Restaurant example,
+cite [gorti 1.0.1](https://github.com/cbchoi/gorti/releases/tag/1.0.1).
+For the release-build throughput measurements, cite 1.0.0:
 
 ```text
 Changbeom Choi. (2026). gorti: An open-source HLA Run-Time Infrastructure

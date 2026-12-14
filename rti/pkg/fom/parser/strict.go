@@ -289,6 +289,10 @@ func validateStrictVocabulary(stack []strictElement, se xml.StartElement, report
 	if problem != "" {
 		report(problem)
 	} else if !scoped {
+		// Only the root FDD synchronizations section admits point declarations.
+		if se.Name.Local == "synchronizationPoint" && len(stack) == 2 && stack[1].content == "synchronizations" {
+			return
+		}
 		if _, allowed := annexAElements[se.Name.Local]; !allowed {
 			report(fmt.Sprintf("unknown XML element %q (strict mode: not in supported IEEE 1516-2010 vocabulary)", se.Name.Local))
 		}

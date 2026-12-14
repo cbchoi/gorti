@@ -45,6 +45,8 @@ Of 639 applicable requirement records, 580 link to common Java cases, 34 lack a 
 The Restaurant example from Portico 2.1.4 provides two Java files and four FOM modules. The launcher compiles with Portico's JAR but runs the resulting classes with the gorti Java provider and its dependencies. The class and FOM hashes match across the two launches.
 
 - The 1.0.0 server rejected a synchronization point and dimension types declared in another module during federation creation.
-- With the parser patch, one federate joined, registered an object, advanced through 20 grants, deleted the object, resigned and destroyed the federation. This run did not test communication between two federates.
+- The 1.0.1 server loaded the same four modules. One federate joined, synchronized, published and subscribed, registered an object, received grants 1 through 20, deleted the object, resigned and destroyed the federation.
 
-The patch is not in the 1.0.0 release. The ZIP includes `restaurant/fom.patch`, the launcher, hashes and logs for both builds. Supply the upstream distribution separately. For a two-participant example, see [same-name rejoin and federation restore](recovery.md).
+Use the [1.0.1 release attachment](https://github.com/cbchoi/gorti/releases/download/1.0.1/restaurant-1.0.1.zip) for the launcher, paired logs and hashes. Supply the upstream distribution separately. The earlier verification-v1 ZIP records a development patch; do not apply it to 1.0.1. The Java example can exit with status zero after reporting an exception, so the launcher checks the grant sequence and lifecycle messages.
+
+This is a single-federate example. For a two-participant case, see [same-name rejoin and federation restore](recovery.md).
