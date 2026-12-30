@@ -7,6 +7,11 @@ reset; the same environment can then be hosted by ``LocalRolloutPool`` or a
 """
 
 from pyjevsim_bridge.rl.adapters import FunctionalEpisodeBinding
+from pyjevsim_bridge.rl.batching import (
+    AdaptiveBatchPolicy,
+    AdaptiveTransitionBatcher,
+    BatchFlushReason,
+)
 from pyjevsim_bridge.rl.contracts import (
     EnvironmentClosedError,
     EpisodeBinding,
@@ -49,8 +54,17 @@ from pyjevsim_bridge.rl.federation import (
 )
 from pyjevsim_bridge.rl.local import (
     LocalRolloutBatchError,
+    LocalRolloutCloseError,
     LocalRolloutPool,
+    LocalRolloutPoolState,
+    LocalRolloutRecoveryError,
+    WorkerCloseReceipt,
     derive_episode_seed,
+)
+from pyjevsim_bridge.rl.local_process import (
+    LocalProcessWorkerError,
+    ProcessBackendOptions,
+    ProcessCleanupReceipt,
 )
 from pyjevsim_bridge.rl.records import ActionCommand, ResetResult, TransitionRecord
 
@@ -60,6 +74,9 @@ __all__ = [
     "POLICY_CLASS",
     "TRANSITION_CLASS",
     "ActionCommand",
+    "AdaptiveBatchPolicy",
+    "AdaptiveTransitionBatcher",
+    "BatchFlushReason",
     "BindingDecisionBoundary",
     "DecisionBoundary",
     "EnvelopeValidationError",
@@ -82,7 +99,14 @@ __all__ = [
     "GrantedBatch",
     "IdempotencyConflictError",
     "LocalRolloutPool",
+    "LocalProcessWorkerError",
+    "ProcessBackendOptions",
+    "ProcessCleanupReceipt",
     "LocalRolloutBatchError",
+    "LocalRolloutCloseError",
+    "LocalRolloutPoolState",
+    "LocalRolloutRecoveryError",
+    "WorkerCloseReceipt",
     "NextEventBoundary",
     "PyJevSimEnv",
     "RLEnvironmentError",

@@ -13,9 +13,10 @@ class FunctionalEpisodeBinding:
     """Build an episode binding from small model-specific callables.
 
     This is the shortest integration path for an existing pyjevsim model: the
-    model factory creates and bootstraps a fresh ``SysExecutor``, then supplies
-    action, observation, reward, and termination functions here.  No subclass
-    of framework internals is required.
+    model factory constructs a fresh ``SysExecutor`` and supplies action,
+    observation, reward, and termination functions here. An optional
+    initializer performs semantic bootstrap only after executor qualification.
+    No subclass of framework internals is required.
     """
 
     executor: ExecutorProtocol
@@ -25,7 +26,14 @@ class FunctionalEpisodeBinding:
     terminated_fn: Callable[[StepView], bool] | None = None
     info_fn: Callable[[StepView], Mapping[str, object]] | None = None
     decision_time_fn: Callable[[ExecutorProtocol], float] | None = None
+    initialize_fn: Callable[[ExecutorProtocol], None] | None = None
     close_fn: Callable[[], None] | None = None
+
+    def initialize(self) -> None:
+        """Run an optional semantic bootstrap after executor qualification."""
+
+        if self.initialize_fn is not None:
+            self.initialize_fn(self.executor)
 
     def apply_action(self, action: object) -> None:
         self.apply_action_fn(self.executor, action)

@@ -28,6 +28,11 @@
         <parameter><name>payload</name><dataType>HLAopaqueData</dataType><semantics>Canonical UTF-8 JSON version-1 envelope.</semantics></parameter>
       </interactionClass>
       <interactionClass>
+        <name>RLReceipt</name><sharing>PublishSubscribe</sharing><transportation>HLAreliable</transportation><order>TimeStamp</order>
+        <semantics>Worker or actor phase and terminal receipt delivered to the coordinator.</semantics>
+        <parameter><name>payload</name><dataType>HLAopaqueData</dataType><semantics>Canonical UTF-8 JSON version-1 envelope.</semantics></parameter>
+      </interactionClass>
+      <interactionClass>
         <name>RLControl</name><sharing>PublishSubscribe</sharing><transportation>HLAreliable</transportation><order>TimeStamp</order>
         <semantics>Run, reset, checkpoint, and shutdown control.</semantics>
         <parameter><name>payload</name><dataType>HLAopaqueData</dataType><semantics>Canonical UTF-8 JSON version-1 envelope.</semantics></parameter>

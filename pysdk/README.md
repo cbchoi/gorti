@@ -101,6 +101,14 @@ joining. This bypasses the intermediate asyncio queue while preserving stream
 order and callback enable/disable behavior. A slow callback directly
 backpressures stream reads, so queued delivery remains the default.
 
+## General pyjevsim rollout primitives
+
+The optional pyjevsim bridge includes the typed environment and executor
+contracts, direct event semantics, receive-order transition batching, and
+local rollout process lifecycle APIs. The RL FOM is packaged with the SDK.
+The selected source and test scope excludes application-specific research
+experiments; continuation remains a separate development track.
+
 ## Verification
 
 From the repository root, install the development tools and generate the

@@ -27,11 +27,18 @@ def _require_non_negative_int(name: str, value: int) -> None:
         raise ValueError(f"{name} must be a non-negative integer")
 
 
-def _require_finite(name: str, value: float) -> None:
+def _require_finite(name: str, value: object) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name} must be a finite number")
-    if not math.isfinite(float(value)):
+    result = float(value)
+    if not math.isfinite(result):
         raise ValueError(f"{name} must be a finite number")
+    return result
+
+
+def _require_schema_version(value: object) -> None:
+    if isinstance(value, bool) or not isinstance(value, int) or value != SCHEMA_VERSION:
+        raise ValueError(f"unsupported schema_version: {value}")
 
 
 def _freeze(value: object) -> object:
@@ -85,8 +92,7 @@ class ActionCommand:
         _require_non_negative_int("policy_version", self.policy_version)
         _require_non_empty("idempotency_key", self.idempotency_key)
         _require_finite("logical_time", self.logical_time)
-        if self.schema_version != SCHEMA_VERSION:
-            raise ValueError(f"unsupported schema_version: {self.schema_version}")
+        _require_schema_version(self.schema_version)
         object.__setattr__(self, "payload", _freeze(self.payload))
 
     @property
@@ -131,8 +137,7 @@ class ResetResult:
         _require_non_empty("episode_id", self.episode_id)
         if self.seed is not None:
             _require_non_negative_int("seed", self.seed)
-        if self.schema_version != SCHEMA_VERSION:
-            raise ValueError(f"unsupported schema_version: {self.schema_version}")
+        _require_schema_version(self.schema_version)
         object.__setattr__(self, "observation", _freeze(self.observation))
         object.__setattr__(self, "info", _frozen_info(self.info))
 
@@ -185,8 +190,7 @@ class TransitionRecord:
             raise TypeError("terminated must be bool")
         if not isinstance(self.truncated, bool):
             raise TypeError("truncated must be bool")
-        if self.schema_version != SCHEMA_VERSION:
-            raise ValueError(f"unsupported schema_version: {self.schema_version}")
+        _require_schema_version(self.schema_version)
         object.__setattr__(
             self, "previous_observation", _freeze(self.previous_observation)
         )
@@ -222,3 +226,112 @@ class TransitionRecord:
                 "info": _thaw(self.info),
             },
         }
+
+    @classmethod
+    def from_dict(cls, value: Mapping[str, object]) -> TransitionRecord:
+        """Build a typed transition from a local or federation envelope.
+
+        A federation sender may move the original model-committed logical time
+        into ``payload.simulation_time`` and replace the outer ``logical_time``
+        with the later HLA delivery timestamp.  Learning provenance must retain
+        the former.  The outer timestamp is still validated before it is
+        discarded so a malformed wire envelope cannot enter a learner batch.
+        """
+
+        if not isinstance(value, Mapping):
+            raise TypeError("transition envelope must be a mapping")
+        required_fields = {
+            "schema_version",
+            "run_id",
+            "generation",
+            "worker_id",
+            "episode_id",
+            "step_id",
+            "policy_version",
+            "idempotency_key",
+            "logical_time",
+            "payload",
+        }
+        supplied_fields = set(value)
+        missing = sorted(required_fields - supplied_fields)
+        unknown = sorted(supplied_fields - required_fields)
+        if missing:
+            raise ValueError(f"transition envelope is missing fields: {missing}")
+        if unknown:
+            raise ValueError(f"transition envelope has unknown fields: {unknown}")
+
+        payload_value = value["payload"]
+        if not isinstance(payload_value, Mapping):
+            raise TypeError("transition payload must be a mapping")
+        required_payload_fields = {
+            "previous_observation",
+            "action",
+            "observation",
+            "reward",
+            "terminated",
+            "truncated",
+            "info",
+        }
+        optional_payload_fields = {"simulation_time"}
+        supplied_payload_fields = set(payload_value)
+        missing_payload = sorted(required_payload_fields - supplied_payload_fields)
+        unknown_payload = sorted(
+            supplied_payload_fields - required_payload_fields - optional_payload_fields
+        )
+        if missing_payload:
+            raise ValueError(f"transition payload is missing fields: {missing_payload}")
+        if unknown_payload:
+            raise ValueError(f"transition payload has unknown fields: {unknown_payload}")
+
+        delivery_time = _require_finite("logical_time", value["logical_time"])
+        simulation_time = _require_finite(
+            "simulation_time", payload_value.get("simulation_time", delivery_time)
+        )
+        if simulation_time > delivery_time:
+            raise ValueError("simulation_time must be no later than envelope logical_time")
+
+        info_value = payload_value["info"]
+        if not isinstance(info_value, Mapping):
+            raise TypeError("transition payload info must be a mapping")
+        reward_value = _require_finite("reward", payload_value["reward"])
+        terminated_value = payload_value["terminated"]
+        truncated_value = payload_value["truncated"]
+        if not isinstance(terminated_value, bool):
+            raise TypeError("transition payload terminated must be bool")
+        if not isinstance(truncated_value, bool):
+            raise TypeError("transition payload truncated must be bool")
+
+        return cls(
+            run_id=cast(str, value["run_id"]),
+            generation=cast(int, value["generation"]),
+            worker_id=cast(str, value["worker_id"]),
+            episode_id=cast(str, value["episode_id"]),
+            step_id=cast(int, value["step_id"]),
+            policy_version=cast(int, value["policy_version"]),
+            idempotency_key=cast(str, value["idempotency_key"]),
+            logical_time=float(simulation_time),
+            previous_observation=payload_value["previous_observation"],
+            action=payload_value["action"],
+            next_observation=payload_value["observation"],
+            reward=float(reward_value),
+            terminated=terminated_value,
+            truncated=truncated_value,
+            info=cast(Mapping[str, object], info_value),
+            schema_version=cast(int, value["schema_version"]),
+        )
+
+    @classmethod
+    def from_envelope(cls, value: object) -> TransitionRecord:
+        """Build from a mapping or a duck-typed ``ReceivedEnvelope`` object."""
+
+        if isinstance(value, Mapping):
+            return cls.from_dict(cast(Mapping[str, object], value))
+        interaction_class = getattr(value, "interaction_class", None)
+        if interaction_class is not None and interaction_class != "RLTransition":
+            raise ValueError(
+                "transition envelope interaction_class must be RLTransition"
+            )
+        envelope = getattr(value, "envelope", None)
+        if not isinstance(envelope, Mapping):
+            raise TypeError("transition envelope must be a mapping or expose .envelope")
+        return cls.from_dict(cast(Mapping[str, object], envelope))

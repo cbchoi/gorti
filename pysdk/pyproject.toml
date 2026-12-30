@@ -72,6 +72,7 @@ exclude = ["tests*", "**/_generated*"]
 # built — the release workflow (.github/workflows/pypi.yml) runs codegen
 # first. Files are matched at build time regardless of .gitignore.
 rti1516e = ["_generated/**/*.py", "_generated/**/*.pyi", "py.typed"]
+pyjevsim_bridge = ["rl/*.xml"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
